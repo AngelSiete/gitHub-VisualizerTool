@@ -1,8 +1,35 @@
+import { useQuery } from "@apollo/client";
+import { GET_USER } from "@/queries";
+import { UserData } from "@/types";
+import UserCard from "./UserCard";
+import StatsContainer from "./StatsContainer";
 
-export default function UserProfile({username} : {username: string}) {
+export default function UserProfile({ username }: { username: string }) {
+  const { data, loading, error } = useQuery<UserData>(GET_USER, {
+    variables: { login: username },
+  });
+  if (loading) return <div>loading...</div>;
+  if (error) return <h2 className="text-xl">Error: {error.message} </h2>;
+  if (!data) return <h2 className="text-xl">User Not Found</h2>;
+  const {
+    avatarUrl,
+    name,
+    bio,
+    url,
+    repositories,
+    followers,
+    following,
+    gists,
+  } = data.user;
   return (
-    <h1 className="text-2xl font-bold">
-        {username.toUpperCase()}
-    </h1>
-  )
+    <div>
+      <UserCard avatarUrl={avatarUrl} name={name} bio={bio} url={url} />
+      <StatsContainer
+        totalRepos={repositories.totalCount}
+        followers={followers.totalCount}
+        following={following.totalCount}
+        gists={gists.totalCount}
+      />
+    </div>
+  );
 }
