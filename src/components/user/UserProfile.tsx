@@ -5,6 +5,7 @@ import UserCard from "./UserCard";
 import StatsContainer from "./StatsContainer";
 import ForkedRepos from "../charts/ForkedRepos";
 import StarredRepos from "../charts/StarredRepos";
+import UsedLangugaes from "../charts/UsedLangugaes";
 
 export default function UserProfile({ username }: { username: string }) {
   const { data, loading, error } = useQuery<UserData>(GET_USER, {
@@ -34,6 +35,7 @@ export default function UserProfile({ username }: { username: string }) {
       />
       {repositories.totalCount > 0 && (
         <div className="grid md:grid-cols-2 gap-4">
+          <UsedLangugaes repositories={repositories.nodes} />
           <ForkedRepos repositories={repositories.nodes} />
           <StarredRepos repositories={repositories.nodes} />
         </div>
