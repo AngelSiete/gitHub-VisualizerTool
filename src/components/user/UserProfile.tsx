@@ -6,12 +6,13 @@ import StatsContainer from "./StatsContainer";
 import ForkedRepos from "../charts/ForkedRepos";
 import StarredRepos from "../charts/StarredRepos";
 import UsedLangugaes from "../charts/UsedLangugaes";
+import Loading from "./Loading";
 
 export default function UserProfile({ username }: { username: string }) {
   const { data, loading, error } = useQuery<UserData>(GET_USER, {
     variables: { login: username },
   });
-  if (loading) return <div>loading...</div>;
+  if (loading) return <Loading/>;
   if (error) return <h2 className="text-xl">Error: {error.message} </h2>;
   if (!data) return <h2 className="text-xl">User Not Found</h2>;
   const {
